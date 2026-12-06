@@ -39,10 +39,10 @@ namespace lilToon
         {
             VersionCheck();
             var labelStyle = new GUIStyle(GUI.skin.label){fontStyle = FontStyle.Bold};
-            string versionLabel = "lilToon " + lilConstants.currentVersionName;
+            string versionLabel = "invyToon " + lilConstants.currentInvyVersion + " (" + lilConstants.currentVersionName + ")";
             if(latestVersion != null && latestVersion.semver > lilConstants.Version.semver)
             {
-                versionLabel = "[Update] lilToon " + lilConstants.currentVersionName + " -> " + latestVersion.version;
+                versionLabel = "[Update] " + versionLabel + " -> " + latestVersion.version;
                 labelStyle.normal.textColor = Color.red;
             }
 

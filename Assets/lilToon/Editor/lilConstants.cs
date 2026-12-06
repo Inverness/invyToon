@@ -8,6 +8,8 @@ namespace lilToon
 {
     public class lilConstants
     {
+        public const string currentInvyVersion = "2.4.100";
+
         public static string currentVersionName = Version.version;
         public const int currentVersionValue = 45;
         internal static lilToonInspector.lilToonVersion version = null;

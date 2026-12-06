@@ -558,7 +558,7 @@ namespace lilToon
             var sb = new StringBuilder();
 
             sb.AppendLine("# Shader Information");
-            sb.AppendLine("lilToon " + lilConstants.currentVersionName);
+            sb.AppendLine("invyToon " + lilConstants.currentInvyVersion + " (" + lilConstants.currentVersionName + ")");
             sb.AppendLine();
 
             if(!string.IsNullOrEmpty(addText))
