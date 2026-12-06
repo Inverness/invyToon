@@ -427,6 +427,7 @@ float   _EnvRimBlur;
     float   _RimVRParallaxStrength;
     float   _RimBackfaceMask;
     float   _RimMainStrength;
+    float   _RimEnvStrength;
     #if defined(LIL_FEATURE_RIMLIGHT_DIRECTION)
         float   _RimDirStrength;
         float   _RimDirRange;

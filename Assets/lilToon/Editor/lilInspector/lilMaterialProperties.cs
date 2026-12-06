@@ -328,6 +328,7 @@ namespace lilToon
         private readonly lilMaterialProperty rimIndirBorder         = new lilMaterialProperty("_RimIndirBorder", PropertyBlock.RimLight);
         private readonly lilMaterialProperty rimIndirBlur           = new lilMaterialProperty("_RimIndirBlur", PropertyBlock.RimLight);
         private readonly lilMaterialProperty rimBlendMode           = new lilMaterialProperty("_RimBlendMode", PropertyBlock.RimLight);
+        private readonly lilMaterialProperty rimEnvStrength         = new lilMaterialProperty("_RimEnvStrength", PropertyBlock.RimLight);
 
         private readonly lilMaterialProperty useGlitter                 = new lilMaterialProperty("_UseGlitter", PropertyBlock.Glitter);
         private readonly lilMaterialProperty glitterUVMode              = new lilMaterialProperty("_GlitterUVMode", PropertyBlock.Glitter);
@@ -937,6 +938,7 @@ namespace lilToon
                 rimIndirBorder,
                 rimIndirBlur,
                 rimBlendMode,
+                rimEnvStrength,
 
                 useGlitter,
                 glitterUVMode,

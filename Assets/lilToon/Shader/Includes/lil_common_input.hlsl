@@ -526,6 +526,7 @@ CBUFFER_START(UnityPerMaterial)
         float   _RimIndirBlur;
         float   _RimBackfaceMask;
         float   _RimMainStrength;
+        float   _RimEnvStrength;
     #endif
     #if defined(LIL_MULTI_INPUTS_GLITTER)
         float   _GlitterMainStrength;

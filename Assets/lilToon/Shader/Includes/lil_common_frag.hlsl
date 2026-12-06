@@ -1693,6 +1693,15 @@
                 #else
                     float3 rimLightMul = _RimBlendMode < 3 ? fd.lightColor * _RimEnableLighting : 1;
                 #endif
+
+                // Invy - Environmental rim light
+                if (_RimEnvStrength > 0)
+                {
+                    float3 envAvg = LIL_GET_ENVIRONMENT_REFLECTION(fd.V, N, 1.0, fd.positionWS);
+                    rimColor.rgb = lerp(rimColor.rgb, rimColor.rgb * envAvg, _RimEnvStrength);
+                    rimIndirColor.rgb = lerp(rimIndirColor.rgb, rimIndirColor.rgb * envAvg, _RimEnvStrength);
+                }
+
                 fd.col.rgb = lilBlendColor(fd.col.rgb, rimColor.rgb * rimLightMul, rimDir * rimColor.a, _RimBlendMode);
                 fd.col.rgb = lilBlendColor(fd.col.rgb, rimIndirColor.rgb * rimLightMul, rimIndir * rimIndirColor.a, _RimBlendMode);
             #else
@@ -1725,6 +1734,14 @@
                 #else
                     if(_RimBlendMode < 3) rimColor.rgb *= fd.lightColor * _RimEnableLighting;
                 #endif
+
+                // Invy - Environmental rim light
+                if (_RimEnvStrength > 0)
+                {
+                    float3 envAvg = LIL_GET_ENVIRONMENT_REFLECTION(fd.V, N, 1.0, fd.positionWS);
+                    rimColor.rgb = lerp(rimColor.rgb, rimColor.rgb * envAvg, _RimEnvStrength);
+                }
+
                 fd.col.rgb = lilBlendColor(fd.col.rgb, rimColor.rgb, rim * rimColor.a, _RimBlendMode);
             #endif
         }

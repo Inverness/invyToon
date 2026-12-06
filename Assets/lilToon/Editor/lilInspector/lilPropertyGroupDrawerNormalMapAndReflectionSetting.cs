@@ -165,6 +165,7 @@ namespace lilToon
                         LocalizedProperty(rimNormalStrength);
                         LocalizedProperty(rimFresnelPower);
                         LocalizedProperty(rimVRParallaxStrength);
+                        LocalizedProperty(rimEnvStrength);
                         EditorGUILayout.EndVertical();
                     }
                 }
