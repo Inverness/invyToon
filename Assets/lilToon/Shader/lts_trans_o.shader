@@ -315,6 +315,7 @@ Shader "Hidden/lilToonTransparentOutline"
                         _RimIndirBorder             ("sBorder", Range(0, 1)) = 0.5
                         _RimIndirBlur               ("sBlur", Range(0, 1)) = 0.1
         [lilEnum]       _RimBlendMode               ("sBlendModes", Int) = 1
+                        _RimEnvStrength             ("Rim Environment Strength", Range(0, 1)) = 0
 
         //----------------------------------------------------------------------------------------------------------------------
         // Glitter
