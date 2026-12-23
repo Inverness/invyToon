@@ -70,6 +70,7 @@ Mapped from `lilProperties "<Name>"` directives in `Assets/lilToon/BaseShaderRes
 ### Fragment & Pass Headers
 - `Assets/lilToon/Shader/Includes/lil_common_frag.hlsl`: Core shading helpers. Many functions have multiple compile-time branches (feature-enabled, `#else` simplified, and `#elif defined(LIL_LITE)`).
 - `Assets/lilToon/Shader/Includes/lil_common.hlsl` (`lilFragData` struct) and `Assets/lilToon/Shader/Includes/lil_pass_forward_*.hlsl`: Avoid mutating shared `lilFragData` fields (such as `fd.nvabs` or `fd.uvRim`) inside a single feature helper, since other features (Refraction, Emission `UVMode=Rim`, etc.) read them.
+- When calling `LIL_GET_ENVIRONMENT_REFLECTION(...)` outside `lilReflection`, guard it with `#if !defined(LIL_PASS_FORWARDADD)`, pass `LIL_HDRP_POSITION_INPUT_ARGS` / `LIL_HDRP_POSITION_INPUT_VAR` through the helper and its `OVERRIDE_*` macro (HDRP requires `posInput` in scope), and ensure `_ReflectionCube*` uniforms in the input headers are also guarded for the calling feature so stripping Reflection does not break compilation.
 
 ## Editor & Inspector Architecture (`Assets/lilToon/Editor/`)
 

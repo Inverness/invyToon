@@ -146,7 +146,7 @@ float4  _MainTex_ST;
 #if defined(LIL_FEATURE_REFLECTION) || defined(LIL_REFRACTION_BLUR2)
     float4  _SmoothnessTex_ST;
 #endif
-#if defined(LIL_FEATURE_REFLECTION) || defined(LIL_GEM)
+#if defined(LIL_FEATURE_REFLECTION) || defined(LIL_GEM) || defined(LIL_FEATURE_RIMLIGHT)
     float4  _ReflectionCubeColor;
     float4  _ReflectionCubeTex_HDR;
 #endif
@@ -382,6 +382,8 @@ float   _EnvRimBlur;
     float   _SpecularBorder;
     float   _SpecularBlur;
     float   _ReflectionNormalStrength;
+#endif
+#if defined(LIL_FEATURE_REFLECTION) || defined(LIL_GEM) || defined(LIL_FEATURE_RIMLIGHT)
     float   _ReflectionCubeEnableLighting;
 #endif
 #if defined(LIL_FEATURE_REFLECTION) || defined(LIL_GEM) || defined(LIL_REFRACTION_BLUR2)
@@ -713,7 +715,7 @@ lilBool _Invisible;
     lilBool _SpecularToon;
     lilBool _ReflectionApplyTransparency;
 #endif
-#if defined(LIL_FEATURE_REFLECTION) || defined(LIL_GEM)
+#if defined(LIL_FEATURE_REFLECTION) || defined(LIL_GEM) || defined(LIL_FEATURE_RIMLIGHT)
     lilBool _ReflectionCubeOverride;
 #endif
 #if defined(LIL_FEATURE_MATCAP)

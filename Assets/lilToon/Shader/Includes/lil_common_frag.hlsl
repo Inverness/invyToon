@@ -1640,7 +1640,7 @@
 //------------------------------------------------------------------------------------------------------------------------------
 // Rim Light
 #if defined(LIL_FEATURE_RIMLIGHT) && !defined(LIL_LITE)
-    void lilGetRim(inout lilFragData fd LIL_SAMP_IN_FUNC(samp))
+    void lilGetRim(inout lilFragData fd LIL_SAMP_IN_FUNC(samp) LIL_HDRP_POSITION_INPUT_ARGS)
     {
         if(_UseRim)
         {
@@ -1697,12 +1697,14 @@
                 #endif
 
                 // Invy - Environmental rim light
-                if (_RimEnvStrength > 0)
-                {
-                    float3 envAvg = LIL_GET_ENVIRONMENT_REFLECTION(fd.V, N, 1.0, fd.positionWS);
-                    rimColor.rgb = lerp(rimColor.rgb, rimColor.rgb * envAvg, _RimEnvStrength);
-                    rimIndirColor.rgb = lerp(rimIndirColor.rgb, rimIndirColor.rgb * envAvg, _RimEnvStrength);
-                }
+                #if !defined(LIL_PASS_FORWARDADD)
+                    if (_RimEnvStrength > 0)
+                    {
+                        float3 envAvg = LIL_GET_ENVIRONMENT_REFLECTION(fd.V, N, 1.0, fd.positionWS);
+                        rimColor.rgb = lerp(rimColor.rgb, rimColor.rgb * envAvg, _RimEnvStrength);
+                        rimIndirColor.rgb = lerp(rimIndirColor.rgb, rimIndirColor.rgb * envAvg, _RimEnvStrength);
+                    }
+                #endif
 
                 fd.col.rgb = lilBlendColor(fd.col.rgb, rimColor.rgb * rimLightMul, rimDir * rimColor.a, _RimBlendMode);
                 fd.col.rgb = lilBlendColor(fd.col.rgb, rimIndirColor.rgb * rimLightMul, rimIndir * rimIndirColor.a, _RimBlendMode);
@@ -1740,11 +1742,13 @@
                 #endif
 
                 // Invy - Environmental rim light
-                if (_RimEnvStrength > 0)
-                {
-                    float3 envAvg = LIL_GET_ENVIRONMENT_REFLECTION(fd.V, N, 1.0, fd.positionWS);
-                    rimColor.rgb = lerp(rimColor.rgb, rimColor.rgb * envAvg, _RimEnvStrength);
-                }
+                #if !defined(LIL_PASS_FORWARDADD)
+                    if (_RimEnvStrength > 0)
+                    {
+                        float3 envAvg = LIL_GET_ENVIRONMENT_REFLECTION(fd.V, N, 1.0, fd.positionWS);
+                        rimColor.rgb = lerp(rimColor.rgb, rimColor.rgb * envAvg, _RimEnvStrength);
+                    }
+                #endif
 
                 fd.col.rgb = lilBlendColor(fd.col.rgb, rimColor.rgb, rim * rimColor.a, _RimBlendMode);
             #endif
@@ -1771,7 +1775,7 @@
             lilGetRim(fd);
     #else
         #define OVERRIDE_RIMLIGHT \
-            lilGetRim(fd LIL_SAMP_IN(sampler_MainTex));
+            lilGetRim(fd LIL_SAMP_IN(sampler_MainTex) LIL_HDRP_POSITION_INPUT_VAR);
     #endif
 #endif
 
