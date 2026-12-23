@@ -148,6 +148,7 @@ CBUFFER_START(UnityPerMaterial)
     float   _RimBlur;
     float   _RimFresnelPower;
     float   _RimShadowMask;
+    float   _RimEdgeOffset;
     float   _lilShadowCasterBias;
     float   _OutlineWidth;
     float   _OutlineEnableLighting;
@@ -157,6 +158,7 @@ CBUFFER_START(UnityPerMaterial)
     uint    _OutlineCull;
     uint    _EmissionMap_UVMode;
     uint    _OutlineVertexR2Width;
+    uint    _RimFresnelMode;
     lilBool _Invisible;
     lilBool _UseShadow;
     lilBool _UseMatCap;
@@ -527,6 +529,7 @@ CBUFFER_START(UnityPerMaterial)
         float   _RimBackfaceMask;
         float   _RimMainStrength;
         float   _RimEnvStrength;
+        float   _RimEdgeOffset;
     #endif
     #if defined(LIL_MULTI_INPUTS_GLITTER)
         float   _GlitterMainStrength;
@@ -689,6 +692,7 @@ CBUFFER_START(UnityPerMaterial)
     #endif
     #if defined(LIL_MULTI_INPUTS_RIM)
         uint    _RimBlendMode;
+        uint    _RimFresnelMode;
     #endif
     #if defined(LIL_MULTI_INPUTS_MATCAP)
         uint    _MatCapBlendMode;

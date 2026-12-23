@@ -428,6 +428,7 @@ float   _EnvRimBlur;
     float   _RimBackfaceMask;
     float   _RimMainStrength;
     float   _RimEnvStrength;
+    float   _RimEdgeOffset;
     #if defined(LIL_FEATURE_RIMLIGHT_DIRECTION)
         float   _RimDirStrength;
         float   _RimDirRange;
@@ -620,6 +621,7 @@ uint    _Cull;
 #endif
 #if defined(LIL_FEATURE_RIMLIGHT)
     uint    _RimBlendMode;
+    uint    _RimFresnelMode;
 #endif
 #if defined(LIL_FEATURE_GLITTER)
     uint    _GlitterUVMode;

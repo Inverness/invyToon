@@ -1663,13 +1663,15 @@
                 #if defined(LIL_FEATURE_NORMAL_1ST) || defined(LIL_FEATURE_NORMAL_2ND)
                     N = lerp(fd.origN, fd.N, _RimNormalStrength);
                 #endif
-                float nvabs = abs(dot(N,V));
+                float nv = dot(N,V);
 
                 // Factor
                 float lnRaw = dot(fd.L, N) * 0.5 + 0.5;
                 float lnDir = saturate((lnRaw + _RimDirRange) / (1.0 + _RimDirRange));
                 float lnIndir = saturate((1.0-lnRaw + _RimIndirRange) / (1.0 + _RimIndirRange));
-                float rim = pow(saturate(1.0 - nvabs), _RimFresnelPower);
+                // Invy - Silhouette rim fresnel mode
+                float rimNV = _RimFresnelMode == 1 ? saturate(nv - _RimEdgeOffset) : abs(nv);
+                float rim = pow(saturate(1.0 - rimNV), _RimFresnelPower);
                 rim = fd.facing < (_RimBackfaceMask-1.0) ? 0.0 : rim;
                 float rimDir = lerp(rim, rim*lnDir, _RimDirStrength);
                 float rimIndir = rim * lnIndir * _RimDirStrength;
@@ -1717,10 +1719,12 @@
                 #if defined(LIL_FEATURE_NORMAL_1ST) || defined(LIL_FEATURE_NORMAL_2ND)
                     N = lerp(fd.origN, fd.N, _RimNormalStrength);
                 #endif
-                float nvabs = abs(dot(N,fd.V));
+                float nv = dot(N,fd.V);
 
                 // Factor
-                float rim = pow(saturate(1.0 - nvabs), _RimFresnelPower);
+                // Invy - Silhouette rim fresnel mode
+                float rimNV = _RimFresnelMode == 1 ? saturate(nv - _RimEdgeOffset) : abs(nv);
+                float rim = pow(saturate(1.0 - rimNV), _RimFresnelPower);
                 rim = fd.facing < (_RimBackfaceMask-1.0) ? 0.0 : rim;
                 rim = lilTooningScale(_AAStrength, rim, _RimBorder, _RimBlur);
                 #if LIL_RENDER == 2 && !defined(LIL_REFRACTION)
@@ -1751,7 +1755,9 @@
     {
         if(_UseRim)
         {
-            float rim = pow(saturate(1.0 - fd.nvabs), _RimFresnelPower);
+            // Invy - Silhouette rim fresnel mode
+            float rimNV = _RimFresnelMode == 1 ? saturate(dot(fd.N, fd.V) - _RimEdgeOffset) : fd.nvabs;
+            float rim = pow(saturate(1.0 - rimNV), _RimFresnelPower);
             rim = lilTooningScale(_AAStrength, rim, _RimBorder, _RimBlur);
             rim = lerp(rim, rim * fd.shadowmix, _RimShadowMask);
             fd.col.rgb += rim * fd.triMask.g * _RimColor.rgb * fd.lightColor;

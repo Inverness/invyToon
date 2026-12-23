@@ -330,6 +330,8 @@ namespace lilToon
                 liteMaterial.SetFloat("_RimBlur",                   rimBlur.floatValue);
                 liteMaterial.SetFloat("_RimFresnelPower",           rimFresnelPower.floatValue);
                 liteMaterial.SetFloat("_RimShadowMask",             rimShadowMask.floatValue);
+                if(rimFresnelMode.p != null) liteMaterial.SetFloat("_RimFresnelMode", rimFresnelMode.floatValue);
+                if(rimEdgeOffset.p != null)  liteMaterial.SetFloat("_RimEdgeOffset",  rimEdgeOffset.floatValue);
             }
 
             if(useEmission.floatValue == 1.0f)

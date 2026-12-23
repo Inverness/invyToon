@@ -164,6 +164,13 @@ namespace lilToon
                         }
                         LocalizedProperty(rimNormalStrength);
                         LocalizedProperty(rimFresnelPower);
+                        LocalizedProperty(rimFresnelMode);
+                        if(rimFresnelMode.p != null && rimFresnelMode.floatValue == 1)
+                        {
+                            EditorGUI.indentLevel++;
+                            LocalizedProperty(rimEdgeOffset);
+                            EditorGUI.indentLevel--;
+                        }
                         LocalizedProperty(rimVRParallaxStrength);
                         LocalizedProperty(rimEnvStrength);
                         EditorGUILayout.EndVertical();
@@ -182,6 +189,13 @@ namespace lilToon
                         lilEditorGUI.InvBorderGUI(rimBorder);
                         LocalizedProperty(rimBlur);
                         LocalizedProperty(rimFresnelPower);
+                        LocalizedProperty(rimFresnelMode);
+                        if(rimFresnelMode.p != null && rimFresnelMode.floatValue == 1)
+                        {
+                            EditorGUI.indentLevel++;
+                            LocalizedProperty(rimEdgeOffset);
+                            EditorGUI.indentLevel--;
+                        }
                         EditorGUILayout.EndVertical();
                     }
                 }

@@ -59,6 +59,8 @@ Shader "_lil/[Optional] lilToonLiteOverlay"
                         _RimBlur                    ("sBlur", Range(0, 1)) = 0.1
         [PowerSlider(3.0)]_RimFresnelPower          ("sFresnelPower", Range(0.01, 50)) = 3.0
                         _RimShadowMask              ("sShadowMask", Range(0, 1)) = 0
+        [lilEnum]       _RimFresnelMode             ("Fresnel Mode|Default|Silhouette", Int) = 0
+                        _RimEdgeOffset              ("Edge Offset", Range(-0.5, 0.5)) = 0
 
         //----------------------------------------------------------------------------------------------------------------------
         // Emmision

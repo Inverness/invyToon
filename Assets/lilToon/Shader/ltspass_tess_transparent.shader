@@ -316,6 +316,8 @@ Shader "Hidden/ltspass_tess_transparent"
                         _RimIndirBlur               ("sBlur", Range(0, 1)) = 0.1
         [lilEnum]       _RimBlendMode               ("sBlendModes", Int) = 1
                         _RimEnvStrength             ("Rim Environment Strength", Range(0, 1)) = 0
+        [lilEnum]       _RimFresnelMode             ("Fresnel Mode|Default|Silhouette", Int) = 0
+                        _RimEdgeOffset              ("Edge Offset", Range(-0.5, 0.5)) = 0
 
         //----------------------------------------------------------------------------------------------------------------------
         // Glitter
